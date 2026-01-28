@@ -4,21 +4,33 @@ An LXC container is a lightweight, system level virtualization method that allow
 
 # Why would you use a LXC container over a traditional VM?
 
-## Infrastructure vs Application
+### Infrastructure vs Application
 
 LXC containers are a form of infrastructure rather than a way to run an application like Docker. LXC containers can be ran like VM's, this allows you to run your infrastructure in a more lightweight fashion to save money and resources. 
 
-## Isolation 
+### Transferable skills
 
-## Lightweight
+Since an LXC is basically just a virtualized Linux system, excluding its own Kernel and a desktop environment, anyone with some experience with Linux will be able to effectively use an LXC container with minimal new training needed, unlike Kubes or Docker where it is an almost completely separate skill-set. 
 
+### Isolation 
 
+Each container runs its own Linux OS, not its own kernel though, they share their kernel with the host system. 
 
-## System vs. Application 
+### Lightweight
 
-## Management
+They require fewer resources due to them sharing a kernel with the host machine rather than each LXC having its own kernel. 
 
-## Security
+### System vs. Application 
+
+Docker focuses on running singular applications, LXC's focus on running a whole Linux system, excluding a desktop environment and a kernel. 
+
+### Management
+
+LXC containers can be created using `lxc-create`, but is much easier to make them in Proxmox's interface. Doing it this way also allows for a gui to be used for management which is makes it a lot more accessible to beginners or people who just hate using a terminal. 
+
+### Security
+
+You can customize the permissions of an LXC like a standard Linux system, root or non-root. 
 
 # Diagram
 
