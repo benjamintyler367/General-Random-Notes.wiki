@@ -26,7 +26,43 @@ LXC containers are a form of infrastructure rather than a way to run an applicat
 
 Image source: https://www.researchgate.net/publication/271195792/figure/fig2/AS:295071418208259@1447361916547/General-LXC-architecture.png
 
+### Layer 1: Linux Kernel 
 
+The yellow layer at the bottom represents the host systems kernel. If you're on windows this can be done using a combination of Docker and WSL, but that seems like a waste of time and resources when you can just run it on a regular Linux system. Your use case shouldn't be made up of Band-Aids and duct tape. All containers you run use this same kernel. This is what sets it apart of traditional virtualization, traditional VM's will each have their own kernel, taking up unneeded resources when a single kernel can just be shared.
+
+### Layer 2: LXC (Container Runtime)
+
+The red layer represents the LXC container management system. This arranges the containers properly and manages their lifecycle. It uses features such as:
+
+1. Namespaces: Processes, network and filesystem isolation. 
+
+2. Cgroups: Resource allocations and limits.
+
+3. Capabilities: Privilege controls. 
+
+### Layer 3: Arbiter
+
+The blue layer, called the "Arbiter" is the coordination/management layer that interfaces between the LXC runtime and the individual containers. It handles:
+
+1. Resource arbitration between containers
+
+2. Communication routing 
+
+3. Policy enforcement
+
+4. Container orchestration decisions
+
+### Layer 4: Individual Containers 
+
+Grey cylinders on top are the LXC containers. Each of them contain:
+
+1. Their own filesystems/rootfs
+
+2. Isolated process trees
+
+3. Network interfaces
+
+4. Application workloads
 
 # Sources
 
